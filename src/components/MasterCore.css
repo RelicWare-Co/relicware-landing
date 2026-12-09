@@ -2,9 +2,9 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 550px;
-  background: radial-gradient(circle, rgba(230, 0, 0, 0.05) 0%, transparent 70%);
-  border: 1px solid rgba(230, 0, 0, 0.1);
+  max-width: 520px;
+  background: radial-gradient(circle, rgba(230, 0, 0, 0.06) 0%, transparent 70%);
+  border: 1px solid rgba(230, 0, 0, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,13 +17,12 @@
   display: block;
 }
 
-/* Sci-fi Corners */
 .hud-corner {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border: 2px solid var(--corpo-red);
-  opacity: 0.8;
+  opacity: 0.78;
   pointer-events: none;
 }
 
@@ -55,31 +54,38 @@
   border-top: none;
 }
 
-/* Technical HUD Tags */
 .hud-tag {
   position: absolute;
-  font-family: var(--font-logo);
-  color: var(--text-primary);
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-tech);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
   letter-spacing: 2px;
   background-color: var(--corpo-dark);
-  padding: 2px 8px;
-  border: 1px solid rgba(230, 0, 0, 0.4);
+  padding: 3px 10px;
+  border: 1px solid rgba(230, 0, 0, 0.35);
   pointer-events: none;
+  text-transform: uppercase;
 }
 
-.hud-tag.act-tag {
-  top: -12px;
+.hud-tag.top-tag {
+  top: -13px;
   left: 20px;
 }
 
-.hud-tag.act-tag .blink {
-  color: var(--corpo-red);
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--corpo-red);
+  box-shadow: 0 0 8px rgba(230, 0, 0, 0.8);
 }
 
-.hud-tag.sec-tag {
-  bottom: -12px;
+.hud-tag.bottom-tag {
+  bottom: -13px;
   right: 20px;
   color: var(--corpo-red);
-  font-weight: bold;
 }

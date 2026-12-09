@@ -4,48 +4,58 @@ import './Hero.css';
 export const Hero = () => {
   return (
     <section id="hero" className="hero-section">
-      {/* Sleek Corporate Background */}
-      <div className="hero-bg-grid" />
-
-      {/* Red Ambient Glow */}
-      <div className="hero-bg-glow" />
+      {/* Subtle Architectural Grid & Ambient Crimson Glow */}
+      <div className="hero-bg-grid" aria-hidden="true" />
+      <div className="hero-bg-glow" aria-hidden="true" />
 
       <div className="cyber-container hero-content">
-        {/* Left Column: Text */}
+        {/* Left Column: Value Proposition */}
         <div className="hero-text-col">
           <p className="hero-protocol-text">
-            // INICIANDO PROTOCOLO PRINCIPAL
+            // INGENIERÍA DE SOFTWARE
           </p>
 
-          <h1 className="corpo-glitch hero-title" data-text="RELICWARE">
-            RELICWARE
+          <h1 className="hero-title">
+            RELICWARE<span className="hero-title-dot">.</span>
           </h1>
-          
-          <h3 className="hero-subtitle">
-            Control Absoluto. <span>Dominio a través del código.</span>
-          </h3>
-          
-          <p className="hero-desc">
-            Forjamos el software del mañana. Construimos la infraestructura digital que tu corporación necesita para ejercer control total sobre sus operaciones y mantener la ventaja competitiva en el mercado global.
+
+          <p className="hero-subtitle">
+            Software a medida hecho para{' '}
+            <span>durar y escalar.</span>
           </p>
-          
-          <button className="corpo-button primary">
-            ESTABLECER ENLACE
-          </button>
+
+          <p className="hero-desc">
+            Desarrollamos aplicaciones web, apps móviles, sistemas internos y
+            automatizaciones con IA. Código claro, arquitectura sólida y
+            plataformas confiables desde el primer día.
+          </p>
+
+          <div className="hero-actions">
+            <a href="#contacto" className="corpo-button primary">
+              Iniciar proyecto
+            </a>
+            <a href="#servicios" className="corpo-button">
+              Ver servicios
+            </a>
+          </div>
+
+          <ul className="hero-highlights" aria-label="Principios clave">
+            <li>Trato directo con ingenieros</li>
+            <li>Avances cada semana</li>
+            <li>De la idea al lanzamiento</li>
+          </ul>
         </div>
 
-        {/* Right Column: Holographic Core Animation */}
+        {/* Right Column: Interactive 3D Engineering Core */}
         <div className="hero-visual-col">
           <MasterCore />
         </div>
       </div>
 
-      {/* Side Decorative Lines */}
-      <div className="hero-side-lines">
+      {/* Subtle Technical Axis Marker */}
+      <div className="hero-side-lines" aria-hidden="true">
         <div className="hero-side-line-bar" />
-        <span className="hero-side-text">
-          SYS.V.9.4
-        </span>
+        <span className="hero-side-text">RELICWARE // ENG</span>
       </div>
     </section>
   );
