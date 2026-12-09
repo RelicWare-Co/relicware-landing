@@ -1,16 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import './MasterCore.css';
 
 export const MasterCore = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [actValue, setActValue] = useState("000.0");
-
-  useEffect(() => {
-    const actInterval = setInterval(() => {
-      setActValue((Math.random() * 900 + 100).toFixed(1));
-    }, 500);
-    return () => clearInterval(actInterval);
-  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -18,149 +10,138 @@ export const MasterCore = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Handle high DPI displays for sharp rendering
-    const dpr = window.devicePixelRatio || 1;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = 500;
     let height = 500;
 
+    // 3D Geometry settings
+    const layers = 8;
+    const sides = 8;
+    const tiltX = 0.4;
+    let angleY = 0.35;
+    let animationFrameId = 0;
+
+    const activeFaces = new Set<string>(['1-2', '2-5', '3-0', '4-3', '5-6', '6-1']);
+
     const resize = () => {
-      // Use parent container dimensions
       const parent = canvas.parentElement;
-      if (parent) {
-        width = parent.clientWidth;
-        height = parent.clientHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.scale(dpr, dpr);
-      }
+      if (!parent) return;
+      width = parent.clientWidth || 400;
+      height = parent.clientHeight || 400;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    
+
     resize();
     window.addEventListener('resize', resize);
 
-    // 3D Geometry settings
-    const layers = 8;
-    const sides = 8; // Octagon server core
-    const radius = 120;
-    const rowHeight = 40;
-    const yOffset = -(layers * rowHeight) / 2;
-
-    // Pre-calculate node positions relative to center
-    const nodes: { x: number, y: number, z: number }[] = [];
-    for (let i = 0; i < layers; i++) {
-      for (let j = 0; j < sides; j++) {
-        const angle = (j / sides) * Math.PI * 2;
-        nodes.push({
-          x: Math.cos(angle) * radius,
-          y: yOffset + i * rowHeight, // Vertical axis is Y
-          z: Math.sin(angle) * radius
-        });
-      }
+    let panelIntervalId: number | null = null;
+    if (!prefersReducedMotion) {
+      panelIntervalId = window.setInterval(() => {
+        activeFaces.clear();
+        const numActive = Math.floor(Math.random() * 6) + 4;
+        for (let k = 0; k < numActive; k++) {
+          const l = Math.floor(Math.random() * (layers - 1));
+          const s = Math.floor(Math.random() * sides);
+          activeFaces.add(`${l}-${s}`);
+        }
+      }, 950);
     }
-
-    // Active faces (blinking server blocks)
-    const activeFaces = new Set<string>();
-    setInterval(() => {
-      // Randomly turn on/off some "server panels"
-      activeFaces.clear();
-      const numActive = Math.floor(Math.random() * 8) + 4; // 4 to 11 active blocks
-      for(let k=0; k<numActive; k++) {
-        const l = Math.floor(Math.random() * (layers-1));
-        const s = Math.floor(Math.random() * sides);
-        activeFaces.add(`${l}-${s}`);
-      }
-    }, 800);
-
-    let angleY = 0;
-    const tiltX = 0.4; // Fixed isometric tilt
-    let animationFrameId: number;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
       const cx = width / 2;
       const cy = height / 2;
+      const minDim = Math.min(width, height);
+      const radius = minDim * 0.22;
+      const rowHeight = minDim * 0.072;
+      const yOffset = -((layers - 1) * rowHeight) / 2;
 
-      // Draw background HUD rings
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(1, 0.4); // Isometric projection for the circles
-      ctx.rotate(-angleY * 0.5);
-      
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(230, 0, 0, 0.3)';
-      ctx.lineWidth = 1;
-      ctx.arc(0, 0, radius + 60, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.setLineDash([20, 15, 5, 10]);
-      ctx.strokeStyle = 'rgba(230, 0, 0, 0.6)';
-      ctx.lineWidth = 2;
-      ctx.arc(0, 0, radius + 80, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Transform nodes to 2D
-      const cosY = Math.cos(angleY);
-      const sinY = Math.sin(angleY);
-      const cosX = Math.cos(tiltX);
-      const sinX = Math.sin(tiltX);
-
-      const projected = nodes.map(node => {
-        // Rotate around Y axis
-        const x1 = node.x * cosY - node.z * sinY;
-        const z1 = node.z * cosY + node.x * sinY;
-        const y1 = node.y;
-
-        // Rotate around X axis (Tilt)
-        const y2 = y1 * cosX - z1 * sinX;
-        const z2 = z1 * cosX + y1 * sinX;
-
-        // Simple perspective projection
-        const fov = 600;
-        const scale = fov / (fov + z2 + 200);
-
-        return {
-          px: cx + x1 * scale,
-          py: cy + y2 * scale,
-          z: z2,
-          scale: scale
-        };
-      });
-
-      // Construct faces for depth sorting (Painter's algorithm)
-      const faces = [];
-      for (let i = 0; i < layers - 1; i++) {
+      // Build nodes scaled to container dimensions
+      const nodes: { x: number; y: number; z: number }[] = [];
+      for (let i = 0; i < layers; i++) {
         for (let j = 0; j < sides; j++) {
-          const n1 = i * sides + j;
-          const n2 = i * sides + ((j + 1) % sides);
-          const n3 = (i + 1) * sides + ((j + 1) % sides);
-          const n4 = (i + 1) * sides + j;
-
-          const p1 = projected[n1];
-          const p2 = projected[n2];
-          const p3 = projected[n3];
-          const p4 = projected[n4];
-
-          const zAvg = (p1.z + p2.z + p3.z + p4.z) / 4;
-
-          faces.push({
-            id: `${i}-${j}`,
-            z: zAvg,
-            pts: [p1, p2, p3, p4],
-            isActive: activeFaces.has(`${i}-${j}`)
+          const angle = (j / sides) * Math.PI * 2;
+          nodes.push({
+            x: Math.cos(angle) * radius,
+            y: yOffset + i * rowHeight,
+            z: Math.sin(angle) * radius,
           });
         }
       }
 
-      // Sort faces by depth (furthest first)
+      // Draw background HUD orbital rings
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, 0.4);
+      ctx.rotate(-angleY * 0.5);
+
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(230, 0, 0, 0.26)';
+      ctx.lineWidth = 1;
+      ctx.arc(0, 0, radius + minDim * 0.11, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.setLineDash([18, 14, 5, 10]);
+      ctx.strokeStyle = 'rgba(230, 0, 0, 0.52)';
+      ctx.lineWidth = 1.5;
+      ctx.arc(0, 0, radius + minDim * 0.15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Project nodes to 2D
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const fov = 600;
+
+      const projected = nodes.map((node) => {
+        const x1 = node.x * cosY - node.z * sinY;
+        const z1 = node.z * cosY + node.x * sinY;
+        const y1 = node.y;
+
+        const y2 = y1 * cosX - z1 * sinX;
+        const z2 = z1 * cosX + y1 * sinX;
+
+        const scale = fov / (fov + z2 + 200);
+        return {
+          px: cx + x1 * scale,
+          py: cy + y2 * scale,
+          z: z2,
+          scale,
+        };
+      });
+
+      // Painter's algorithm depth sort
+      const faces = [];
+      for (let i = 0; i < layers - 1; i++) {
+        for (let j = 0; j < sides; j++) {
+          const p1 = projected[i * sides + j];
+          const p2 = projected[i * sides + ((j + 1) % sides)];
+          const p3 = projected[(i + 1) * sides + ((j + 1) % sides)];
+          const p4 = projected[(i + 1) * sides + j];
+
+          faces.push({
+            z: (p1.z + p2.z + p3.z + p4.z) / 4,
+            pts: [p1, p2, p3, p4],
+            isActive: activeFaces.has(`${i}-${j}`),
+          });
+        }
+      }
+
       faces.sort((a, b) => b.z - a.z);
 
-      // Draw faces
-      faces.forEach(face => {
+      faces.forEach((face) => {
         ctx.beginPath();
         ctx.moveTo(face.pts[0].px, face.pts[0].py);
         ctx.lineTo(face.pts[1].px, face.pts[1].py);
@@ -168,93 +149,100 @@ export const MasterCore = () => {
         ctx.lineTo(face.pts[3].px, face.pts[3].py);
         ctx.closePath();
 
-        // Fill color based on depth and activity
-        const depthFactor = Math.max(0, 1 - (face.z + 100) / 300); // darker further away
-        
+        const depthFactor = Math.max(0.1, 1 - (face.z + 100) / 320);
+
         if (face.isActive) {
-          ctx.fillStyle = `rgba(230, 0, 0, ${0.4 * depthFactor + 0.3})`;
+          ctx.fillStyle = `rgba(230, 0, 0, ${0.35 * depthFactor + 0.22})`;
           ctx.fill();
-          // Active neon border
-          ctx.strokeStyle = `rgba(255, 100, 100, ${0.9 * depthFactor})`;
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = `rgba(255, 110, 110, ${0.85 * depthFactor})`;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         } else {
-          ctx.fillStyle = `rgba(10, 10, 10, ${0.8 * depthFactor})`;
+          ctx.fillStyle = `rgba(10, 10, 10, ${0.82 * depthFactor})`;
           ctx.fill();
-          // Normal wireframe
-          ctx.strokeStyle = `rgba(230, 0, 0, ${0.2 * depthFactor + 0.05})`;
+          ctx.strokeStyle = `rgba(230, 0, 0, ${0.22 * depthFactor + 0.06})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       });
 
-      // Draw Central Laser Beam
+      // Central structural axis
       ctx.beginPath();
-      // Calculate top and bottom center
-      ctx.moveTo(cx, cy - (layers * rowHeight * 0.5));
-      ctx.lineTo(cx, cy + (layers * rowHeight * 0.5));
-      ctx.strokeStyle = 'rgba(255, 0, 0, 0.8)';
-      ctx.lineWidth = 3 + Math.random() * 2; // Flickering laser
-      ctx.shadowBlur = 15;
+      ctx.moveTo(cx, cy - layers * rowHeight * 0.45);
+      ctx.lineTo(cx, cy + layers * rowHeight * 0.45);
+      ctx.strokeStyle = 'rgba(230, 0, 0, 0.78)';
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = 14;
       ctx.shadowColor = '#e60000';
       ctx.stroke();
-      ctx.shadowBlur = 0; // reset
+      ctx.shadowBlur = 0;
 
-      // Orbital Data Nodes
-      const time = Date.now() * 0.001;
-      const orbits = 3;
-      for (let o = 0; o < orbits; o++) {
-        const oRadius = radius + 40 + o * 20;
-        const oAngle = time * (1 + o * 0.5) + (o * Math.PI / 2);
-        
-        // Convert to 3D and project
+      // Orbital data nodes
+      const time = prefersReducedMotion ? 1.2 : Date.now() * 0.001;
+      for (let o = 0; o < 3; o++) {
+        const oRadius = radius + minDim * (0.08 + o * 0.036);
+        const oAngle = time * (0.75 + o * 0.35) + (o * Math.PI) / 2;
+
         const ox = Math.cos(oAngle) * oRadius;
         const oz = Math.sin(oAngle) * oRadius;
-        const oy = 0 + Math.sin(time * 2 + o) * 30; // Float up and down
-        
+        const oy = Math.sin(time * 1.6 + o) * 24;
+
         const oz1 = oz * cosX + oy * sinX;
         const oy1 = oy * cosX - oz * sinX;
-        
-        const fov = 600;
+
         const scale = fov / (fov + oz1 + 200);
-        
         const opx = cx + ox * scale;
         const opy = cy + oy1 * scale;
 
         ctx.beginPath();
-        ctx.arc(opx, opy, 3 * scale, 0, Math.PI * 2);
+        ctx.arc(opx, opy, 2.8 * scale, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 8;
         ctx.shadowColor = '#ffffff';
         ctx.fill();
         ctx.shadowBlur = 0;
       }
 
-      angleY += 0.003; // Rotation speed
-      animationFrameId = requestAnimationFrame(draw);
+      if (!prefersReducedMotion) {
+        angleY += 0.0028;
+        animationFrameId = requestAnimationFrame(draw);
+      }
     };
 
     draw();
 
+    const handleResizeRedraw = () => {
+      resize();
+      if (prefersReducedMotion) {
+        draw();
+      }
+    };
+
+    window.removeEventListener('resize', resize);
+    window.addEventListener('resize', handleResizeRedraw);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', resize);
+      if (panelIntervalId !== null) {
+        window.clearInterval(panelIntervalId);
+      }
+      window.removeEventListener('resize', handleResizeRedraw);
     };
   }, []);
 
   return (
-    <div className="master-core-wrapper">
-      {/* HUD Frame details */}
-      <div className="hud-corner top-left"></div>
-      <div className="hud-corner top-right"></div>
-      <div className="hud-corner bottom-left"></div>
-      <div className="hud-corner bottom-right"></div>
-      
-      <div className="hud-tag act-tag">
-        <span className="blink">ACT:</span> {actValue}
+    <div className="master-core-wrapper" aria-hidden="true">
+      <div className="hud-corner top-left" />
+      <div className="hud-corner top-right" />
+      <div className="hud-corner bottom-left" />
+      <div className="hud-corner bottom-right" />
+
+      <div className="hud-tag top-tag">
+        <span className="hud-dot" />
+        ARCH // CLOUD-NATIVE
       </div>
-      <div className="hud-tag sec-tag">SEC: APEX</div>
-      
+      <div className="hud-tag bottom-tag">RELICWARE · CORE</div>
+
       <canvas ref={canvasRef} className="master-core-canvas" />
     </div>
   );

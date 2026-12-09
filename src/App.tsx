@@ -1,24 +1,33 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { TrustedBy } from './components/TrustedBy';
+import { TechStandards } from './components/TechStandards';
 import { Services } from './components/Services';
 import { Benefits } from './components/Benefits';
 import { Footer } from './components/Footer';
 import { BootSequence } from './components/BootSequence';
 
 function App() {
-  const [booting, setBooting] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  const handleSplashComplete = useCallback(() => {
+    setShowSplash(false);
+  }, []);
 
   return (
     <>
-      {booting ? <BootSequence onComplete={() => setBooting(false)} /> : null}
-      <div style={{ opacity: booting ? 0 : 1, transition: 'opacity 0.6s ease-in', height: '100%' }}>
+      {showSplash ? <BootSequence onComplete={handleSplashComplete} /> : null}
+      <div className={`site-shell ${showSplash ? 'is-under-curtain' : 'is-revealed'}`}>
         <Navbar />
-        <Hero />
-        <TrustedBy />
-        <Services />
-        <Benefits />
+        <main>
+          <Hero />
+          <TechStandards />
+          <Services />
+          <Benefits />
+        </main>
         <Footer />
       </div>
     </>

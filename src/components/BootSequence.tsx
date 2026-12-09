@@ -1,152 +1,152 @@
-import { useState, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './BootSequence.css';
 
-export const BootSequence = ({ onComplete }: { onComplete: () => void }) => {
-  const [logs, setLogs] = useState<string[]>([]);
-  const [showLogo, setShowLogo] = useState(false);
-  const [accessGranted, setAccessGranted] = useState(false);
-  const [fadingOut, setFadingOut] = useState(false);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+interface BootSequenceProps {
+  onComplete: () => void;
+}
 
-  // Mainframe Data Rain Canvas Effect
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+type SplashPhase = 'intro' | 'splitting';
 
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+export const BootSequence = ({ onComplete }: BootSequenceProps) => {
+  const [phase, setPhase] = useState<SplashPhase>('intro');
+  const completedRef = useRef(false);
+  const splitTimerRef = useRef<number | null>(null);
+  const finishTimerRef = useRef<number | null>(null);
 
-    const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズヅブヅエェケセテネヘメレゲゼデベペオォコソトノホモヨョロゴゾドボポヴッン';
-    const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const nums = '0123456789';
-    const alphabet = katakana + latin + nums;
-
-    const fontSize = 16;
-    let columns = Math.floor(width / fontSize);
-    let drops = Array(columns).fill(1).map(() => Math.random() * -100);
-
-    const draw = () => {
-      ctx.fillStyle = 'rgba(10, 10, 10, 0.15)';
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.fillStyle = '#e60000'; // Corpo Red
-      ctx.font = `${fontSize}px "Courier New", monospace`;
-      ctx.textAlign = 'center';
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-        
-        // Randomly make some characters white/brighter for effect
-        if (Math.random() > 0.95) {
-          ctx.fillStyle = '#ffffff';
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = '#ffffff';
-        } else {
-          ctx.fillStyle = '#e60000';
-          ctx.shadowBlur = 0;
-        }
-
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-        if (drops[i] * fontSize > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
-      }
-      animationFrameId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / fontSize);
-      drops = Array(columns).fill(1).map(() => Math.random() * -100);
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    const sequenceLines = [
-      "ESTABLISHING SECURE CONNECTION...",
-      "BYPASSING ICE PROTOCOLS...",
-      "SYNCING NEURAL LINK...",
-      "DECRYPTING RELIC ENGRAMS...",
-      "UPLOADING PRE-COG DATA...",
-      "SYSTEM OVERRIDE SUCCESSFUL."
-    ];
-
-    let currentLog = 0;
-    const logInterval = setInterval(() => {
-      if (currentLog < sequenceLines.length) {
-        setLogs(prev => [...prev, sequenceLines[currentLog]]);
-        currentLog++;
-      } else {
-        clearInterval(logInterval);
-        setTimeout(() => setShowLogo(true), 500);
-        setTimeout(() => setAccessGranted(true), 1500);
-        setTimeout(() => {
-          setFadingOut(true);
-          setTimeout(onComplete, 800);
-        }, 3000);
-      }
-    }, 300);
-
-    return () => clearInterval(logInterval);
+  const finishImmediately = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    onComplete();
   }, [onComplete]);
 
+  const triggerSplit = useCallback(
+    (exitDurationMs = 700) => {
+      if (completedRef.current) return;
+
+      if (splitTimerRef.current !== null) {
+        window.clearTimeout(splitTimerRef.current);
+        splitTimerRef.current = null;
+      }
+
+      setPhase('splitting');
+
+      if (finishTimerRef.current !== null) {
+        window.clearTimeout(finishTimerRef.current);
+      }
+      finishTimerRef.current = window.setTimeout(() => {
+        finishImmediately();
+      }, exitDurationMs);
+    },
+    [finishImmediately],
+  );
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    if (prefersReducedMotion) {
+      finishImmediately();
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Hold architectural lockup + crimson laser draw (~1.15s), then part curtains (~0.7s)
+    splitTimerRef.current = window.setTimeout(() => {
+      triggerSplit(700);
+    }, 1150);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') {
+        triggerSplit(520);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (splitTimerRef.current !== null) {
+        window.clearTimeout(splitTimerRef.current);
+      }
+      if (finishTimerRef.current !== null) {
+        window.clearTimeout(finishTimerRef.current);
+      }
+    };
+  }, [finishImmediately, triggerSplit]);
+
+  const isSplitting = phase === 'splitting';
+
   return (
-    <div className={`boot-container ${fadingOut ? 'fade-out' : ''}`}>
-      <canvas className="mainframe-canvas" ref={canvasRef}></canvas>
-      
-      <div className="core-reactor">
-        <div className="reactor-ring ring-1"></div>
-        <div className="reactor-ring ring-2"></div>
-        <div className="reactor-ring ring-3"></div>
+    <div
+      className={`splash-curtain ${isSplitting ? 'is-splitting' : ''}`}
+      role="region"
+      aria-label="Presentación de Relicware"
+    >
+      {/* Top & bottom architectural curtains that part along the laser seam */}
+      <div className="curtain-panel curtain-top" aria-hidden="true">
+        <div className="curtain-grid" />
+        <div className="curtain-corner top-left" />
+        <div className="curtain-corner top-right" />
+        <div className="curtain-meta top-meta">
+          <span>RELICWARE</span>
+          <span>INGENIERÍA DE SOFTWARE</span>
+        </div>
       </div>
 
-      <div className="scanlines"></div>
-      <div className="vignette"></div>
-      
-      <div className="boot-terminal">
-        <div className="system-status">
-          <span className="blink">SYS.V.10.4.5</span>
-          <span className="auth-level">AUTH LEVEL: OMEGA</span>
-        </div>
-        
-        <div className="terminal-logs">
-          {logs.map((log, index) => (
-            <div key={index} className="log-line">
-              <span className="log-prefix">&gt;</span> {log}
-            </div>
-          ))}
-          {!showLogo && <div className="cursor blink">_</div>}
+      <div className="curtain-panel curtain-bottom" aria-hidden="true">
+        <div className="curtain-grid" />
+        <div className="curtain-corner bottom-left" />
+        <div className="curtain-corner bottom-right" />
+      </div>
+
+      {/* Central crimson laser beam tracing the split axis */}
+      <div className="curtain-laser-track" aria-hidden="true">
+        <div className="curtain-laser-beam" />
+      </div>
+
+      {/* Executive geometric emblem & wordmark lockup */}
+      <div className="splash-lockup" aria-hidden="true">
+        <div className="splash-emblem">
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            className="splash-emblem-svg"
+            aria-hidden="true"
+          >
+            <polygon
+              className="emblem-outer"
+              points="32,4 56,18 56,46 32,60 8,46 8,18"
+            />
+            <polygon
+              className="emblem-inner"
+              points="32,16 45,23.5 45,40.5 32,48 19,40.5 19,23.5"
+            />
+            <circle className="emblem-core" cx="32" cy="32" r="3" />
+          </svg>
         </div>
 
-        {showLogo && (
-          <div className="relicware-reveal">
-            <h1 className="boot-logo" data-text="RELICWARE">RELICWARE</h1>
-            <div className="subtitle-container">
-              <span className="boot-subtitle tracking-widest text-[var(--text-muted)] mt-2 block">CORPORATE SECURITY & ASSET RECOVERY</span>
-            </div>
-            {accessGranted && (
-              <div className="access-granted blink-fast">
-                [ ACCESS GRANTED ]
-              </div>
-            )}
-          </div>
-        )}
+        <div className="splash-wordmark-wrap">
+          <span className="splash-wordmark">RELICWARE</span>
+        </div>
+
+        <p className="splash-tagline">
+          Software a medida · IA · Cloud
+        </p>
       </div>
+
+      <button
+        type="button"
+        className="splash-skip-btn"
+        aria-label="Omitir introducción"
+        onClick={() => triggerSplit(480)}
+        tabIndex={isSplitting ? -1 : 0}
+      >
+        Omitir
+      </button>
     </div>
   );
 };
