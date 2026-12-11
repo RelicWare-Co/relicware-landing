@@ -1,0 +1,2168 @@
+/* ==========================================================================
+   RELICWARE DEH-R6400 — PIONEER DEH-P6400 ORGANIC EL + SEGMENTED CONSOLE
+   Full-viewport industrial automotive head unit hardware & glowing OEL glass
+   ========================================================================== */
+
+.dashboard-stage {
+  /* Illumination Theme Defaults: Classic Pioneer Blue + Crimson Red */
+  --illum-primary: #2bc8ff;
+  --illum-primary-glow: rgba(43, 200, 255, 0.58);
+  --illum-accent: #ff2c48;
+  --illum-accent-glow: rgba(255, 44, 72, 0.62);
+  --illum-text: #d8f7ff;
+
+  /* Pure Pioneer OEL Phosphor Palette (Normal Polarity) */
+  --oel-bg: #020911;
+  --oel-grid-dot: rgba(34, 122, 152, 0.14);
+  --oel-border: rgba(68, 224, 255, 0.28);
+  --oel-border-strong: rgba(72, 238, 255, 0.72);
+  --oel-text: #cdf8ff;
+  --oel-text-bright: #efffff;
+  --oel-text-dim: rgba(126, 226, 248, 0.72);
+  --oel-cyan: #48eeff;
+  --oel-aqua: #32ffd2;
+  --oel-amber: #ffaa2c;
+  --oel-red: #ff2b4a;
+  --oel-inv-bg: #48eeff;
+  --oel-inv-fg: #020b14;
+  --oel-glow: 0 0 9px rgba(0, 212, 255, 0.52);
+
+  min-height: 100dvh;
+  width: 100%;
+  padding: clamp(6px, 1.1vw, 14px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(16, 62, 92, 0.22), transparent 55%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    #050608;
+}
+
+.dashboard-stage.illum-green-cyan {
+  --illum-primary: #2dff9c;
+  --illum-primary-glow: rgba(45, 255, 156, 0.55);
+  --illum-accent: #3ef2ff;
+  --illum-accent-glow: rgba(62, 242, 255, 0.58);
+  --illum-text: #d6ffea;
+}
+
+.dashboard-stage.illum-amber-ice {
+  --illum-primary: #ff9c2a;
+  --illum-primary-glow: rgba(255, 156, 42, 0.6);
+  --illum-accent: #52f0ff;
+  --illum-accent-glow: rgba(82, 240, 255, 0.55);
+  --illum-text: #ffecd4;
+}
+
+.dash-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 45% at 54% 48%, rgba(0, 200, 255, 0.09), transparent 72%),
+    radial-gradient(ellipse 26% 38% at 14% 50%, var(--illum-primary-glow), transparent 80%);
+  opacity: 0.42;
+  transition: opacity 280ms ease;
+}
+
+.dashboard-stage.is-power-off .dash-ambient-glow {
+  opacity: 0.06;
+}
+
+/* ==========================================================================
+   OUTER BRUSHED ALUMINUM & GUNMETAL PIONEER CHASSIS
+   ========================================================================== */
+.headunit-chassis {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1640px;
+  min-height: calc(100dvh - clamp(12px, 2.2vw, 28px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  gap: 9px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 3%, transparent 10%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      rgba(0, 0, 0, 0.04) 1px,
+      rgba(0, 0, 0, 0.04) 3px
+    ),
+    linear-gradient(180deg, #272c35 0%, #171a21 18%, #101218 82%, #1e232c 100%);
+  border: 1px solid rgba(212, 226, 244, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.85),
+    inset 0 0 28px rgba(0, 0, 0, 0.65),
+    0 24px 64px rgba(0, 0, 0, 0.82),
+    0 0 0 2px #07080a;
+  overflow: hidden;
+}
+
+@media (min-width: 981px) {
+  .headunit-chassis {
+    height: calc(100dvh - clamp(12px, 2.2vw, 28px));
+    max-height: calc(100dvh - clamp(12px, 2.2vw, 28px));
+  }
+}
+
+/* ==========================================================================
+   TOP METALLIC BEZEL BAR
+   ========================================================================== */
+.chassis-top-bezel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 12px 7px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #373d48 0%, #242932 48%, #191d24 52%, #232830 100%);
+  border: 1px solid rgba(215, 228, 245, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.8),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.bezel-brand-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bezel-crest-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #eef5ff;
+  background: linear-gradient(145deg, #4b5565, #1b2029);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.bezel-brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  background: linear-gradient(180deg, #ffffff 0%, #c8d3e0 55%, #8d9aab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85));
+}
+
+.bezel-model-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(212, 226, 242, 0.78);
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.bezel-cd-slit-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+}
+
+.bezel-slit-caption {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(206, 222, 238, 0.56);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bezel-cd-slit {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #040507;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95);
+  position: relative;
+  overflow: hidden;
+}
+
+.bezel-cd-slit-led {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--illum-primary), transparent);
+  opacity: 0.75;
+}
+
+.bezel-spec-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bezel-spec-badge {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.11em;
+  color: rgba(218, 232, 246, 0.76);
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: rgba(8, 10, 14, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bezel-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--illum-text);
+  background: linear-gradient(180deg, #1d232d, #0f131a);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 100ms ease-out;
+}
+
+.bezel-audio-pill:hover {
+  border-color: var(--illum-primary);
+  box-shadow: 0 0 10px var(--illum-primary-glow);
+}
+
+.bezel-audio-pill:active {
+  transform: scale(0.97);
+}
+
+.bezel-audio-pill.is-live {
+  border-color: var(--illum-accent);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--illum-accent-glow);
+}
+
+.bezel-audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(140, 160, 180, 0.4);
+}
+
+.bezel-audio-pill.is-live .bezel-audio-dot {
+  background: var(--illum-accent);
+  box-shadow: 0 0 8px var(--illum-accent);
+}
+
+/* ==========================================================================
+   MOTORIZED FLAP-FACE INTERNAL CD-ROM CHASSIS BAY (Zero Slop — Pure Hardware)
+   ========================================================================== */
+.motorized-flap-drawer {
+  position: absolute;
+  inset: 46px 12px 12px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-16px) perspective(1100px) rotateX(-14deg);
+  transform-origin: top center;
+  transition: opacity 220ms ease-out, transform 280ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.motorized-flap-drawer.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) perspective(1100px) rotateX(0deg);
+}
+
+.flap-chassis-bay {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #1b1f27 0%, #12151b 45%, #0c0e13 100%);
+  border: 1px solid rgba(205, 222, 240, 0.28);
+  box-shadow:
+    inset 0 8px 26px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 42px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.flap-chassis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #0a0c10;
+  border: 1px solid rgba(200, 218, 236, 0.16);
+}
+
+.flap-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flap-security-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2540;
+  box-shadow: 0 0 10px #ff2540;
+  animation: securityBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes securityBlink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.18;
+  }
+}
+
+.flap-silk-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: #dce8f5;
+}
+
+.flap-silk-warn {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
+  color: rgba(255, 174, 52, 0.85);
+}
+
+.flap-mech-viewport {
+  min-height: 170px;
+  border: 1px solid rgba(200, 218, 238, 0.22);
+  background: #0b0e13;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.cd-mech-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flap-terminal-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #0c0f15;
+  border: 1px solid rgba(190, 212, 234, 0.18);
+}
+
+.flap-terminal-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: rgba(190, 214, 236, 0.72);
+}
+
+.flap-terminal-label small {
+  color: #48eeff;
+}
+
+.flap-terminal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.flap-port-jack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #1d222b 0%, #12161d 100%);
+  border: 1px solid rgba(195, 214, 234, 0.2);
+  border-top: 2px solid #c99d3b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.flap-port-jack.is-primary {
+  border-top-color: #48eeff;
+}
+
+.flap-port-jack:hover {
+  border-color: #48eeff;
+  background: linear-gradient(180deg, #1b3142 0%, #0f1e2a 100%);
+}
+
+.port-pin {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  color: #e3b952;
+}
+
+.flap-port-jack strong {
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  color: #edf9ff;
+}
+
+.flap-port-jack small {
+  font-size: 0.65rem;
+  color: rgba(162, 224, 246, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flap-service-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.flap-service-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: rgba(182, 200, 218, 0.62);
+}
+
+.flap-reset-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flap-reset-pin i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #040507;
+  border: 1px solid rgba(210, 224, 240, 0.35);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.flap-service-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.flap-hw-btn {
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--illum-text);
+  background: linear-gradient(180deg, #323946 0%, #1b2028 55%, #12151c 100%);
+  border: 1px solid rgba(212, 226, 244, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+
+.flap-hw-btn:hover,
+.flap-hw-btn.is-active {
+  border-color: var(--illum-primary);
+  box-shadow: 0 0 10px var(--illum-primary-glow);
+}
+
+.flap-hw-btn.is-close {
+  border-color: rgba(72, 238, 255, 0.45);
+}
+
+/* ==========================================================================
+   MAIN FACEPLATE CORE (Left Rotary Pod + Massive Glass OEL Screen Cavity)
+   ========================================================================== */
+.faceplate-core {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* LEFT WING */
+.left-control-wing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px;
+  border-radius: 11px;
+  background: linear-gradient(155deg, #323843 0%, #1c2028 45%, #12151b 100%);
+  border: 1px solid rgba(215, 228, 244, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.8),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+  gap: 12px;
+}
+
+.wing-top-keys,
+.wing-bottom-keys {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.hw-key.wing-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  background: linear-gradient(180deg, #2a303a 0%, #171b22 52%, #101319 100%);
+  border: 1px solid rgba(205, 222, 240, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 6px rgba(0, 0, 0, 0.6);
+  transition: transform 90ms ease-out, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.hw-key.wing-key:hover {
+  border-color: var(--illum-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 0 12px var(--illum-primary-glow);
+}
+
+.hw-key.wing-key:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.hw-key-led {
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--illum-primary);
+  box-shadow: 0 0 6px var(--illum-primary-glow);
+  margin-bottom: 2px;
+}
+
+.hw-key.wing-key.is-engaged .hw-key-led {
+  background: var(--illum-accent);
+  box-shadow: 0 0 8px var(--illum-accent-glow);
+}
+
+.hw-key-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--illum-text);
+  text-shadow: 0 0 7px var(--illum-primary-glow);
+}
+
+.hw-key.wing-key.is-engaged .hw-key-label {
+  color: #ffffff;
+  text-shadow: 0 0 8px var(--illum-accent-glow);
+}
+
+.hw-key-sub {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: rgba(188, 206, 224, 0.62);
+}
+
+/* ==========================================================================
+   SIGNATURE PIONEER POP-OUT ROTARY VOLUME / MULTI-CONTROL KNOB
+   ========================================================================== */
+.rotary-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.rotary-bezel-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #2c3340, #0c0e13 72%);
+  border: 2px solid rgba(210, 224, 240, 0.2);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.9),
+    0 6px 18px rgba(0, 0, 0, 0.65);
+}
+
+.rotary-glow-halo {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid rgba(72, 238, 255, 0.14);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.rotary-glow-halo.is-lit {
+  border-color: var(--illum-primary);
+  box-shadow:
+    0 0 14px var(--illum-primary-glow),
+    inset 0 0 12px var(--illum-primary-glow);
+}
+
+.rotary-glow-halo.is-att {
+  border-color: var(--illum-accent);
+  box-shadow:
+    0 0 14px var(--illum-accent-glow),
+    inset 0 0 10px var(--illum-accent-glow);
+}
+
+.rotary-knob {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  position: relative;
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  transition: transform 180ms cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 180ms ease;
+}
+
+.rotary-knob.is-popped {
+  transform: scale(1.03);
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.rotary-knob.is-recessed {
+  transform: scale(0.92);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.8),
+    inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.rotary-knurl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.16) 0deg 3deg,
+      rgba(0, 0, 0, 0.45) 3deg 6deg
+    ),
+    conic-gradient(
+      from 45deg,
+      #8b96a6,
+      #343b46,
+      #ced8e6,
+      #272d36,
+      #9aa7b8,
+      #1f242c,
+      #8b96a6
+    );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.rotary-cap {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #3c4452 0%, #171b22 65%, #0c0e13 100%);
+  border: 1px solid rgba(210, 226, 244, 0.26);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.rotary-indicator-dot {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--illum-primary);
+  box-shadow: 0 0 8px var(--illum-primary-glow);
+}
+
+.rotary-center-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.rotary-center-label span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.15em;
+  color: rgba(190, 214, 232, 0.65);
+}
+
+.rotary-center-label strong {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--illum-text);
+  text-shadow: 0 0 8px var(--illum-primary-glow);
+  margin-top: 2px;
+}
+
+.rotary-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(202, 218, 234, 0.7);
+}
+
+.rotary-hint {
+  font-size: 0.55rem;
+  color: var(--illum-primary);
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   SMOKED-ACRYLIC ORGANIC EL DISPLAY CAVITY (UNIFIED PHOSPHOR SUBSTRATE)
+   ========================================================================== */
+.oel-glass-cavity {
+  position: relative;
+  display: grid;
+  grid-template-rows: 82px auto 1fr 40px;
+  border-radius: 10px;
+  background: var(--oel-bg);
+  border: 2px solid #090d13;
+  box-shadow:
+    0 0 0 1px rgba(210, 228, 246, 0.34),
+    0 0 0 3px rgba(10, 12, 16, 0.9),
+    inset 0 0 0 1px rgba(72, 238, 255, 0.22),
+    inset 0 8px 24px rgba(0, 0, 0, 0.92),
+    inset 0 -8px 22px rgba(0, 0, 0, 0.85),
+    0 4px 28px rgba(0, 196, 255, 0.16);
+  overflow: hidden;
+  min-height: 0;
+  transition: background-color 180ms ease, filter 180ms ease;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Authentic Pioneer DEH-P6400 Reverse Demo Polarity Inversion */
+.oel-glass-cavity.is-reverse {
+  --oel-bg: #43d6ec;
+  --oel-grid-dot: rgba(12, 62, 82, 0.14);
+  --oel-border: rgba(3, 28, 42, 0.38);
+  --oel-border-strong: rgba(2, 20, 32, 0.82);
+  --oel-text: #041d2c;
+  --oel-text-bright: #010f18;
+  --oel-text-dim: rgba(4, 34, 50, 0.8);
+  --oel-cyan: #031b2a;
+  --oel-aqua: #052c3d;
+  --oel-amber: #7d2500;
+  --oel-red: #80061a;
+  --oel-inv-bg: #031926;
+  --oel-inv-fg: #58e6fa;
+  --oel-glow: none;
+}
+
+/* Subtle diagonal smoked-acrylic lens reflection */
+.oel-glass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.018) 22%,
+      transparent 22.6%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(120, 235, 255, 0.05), transparent 52%);
+}
+
+/* Fine horizontal phosphor OEL scanline pitch overlay */
+.oel-scanline-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.42;
+}
+
+.oel-glass-cavity.is-reverse .oel-scanline-mask {
+  opacity: 0.15;
+}
+
+.oel-top-strip,
+.oel-bottom-strip {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.vfd-top-canvas,
+.vfd-bottom-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* INTERACTIVE SEGMENTED FM / CD TUNER DIAL SCALE */
+.oel-tuner-scale {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 5px;
+  background: var(--oel-bg);
+  border-bottom: 1px solid var(--oel-border);
+}
+
+.tuner-scale-band {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--oel-text-dim);
+}
+
+.tuner-scale-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  position: relative;
+}
+
+.tuner-scale-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--oel-border) 0px,
+    var(--oel-border) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+  pointer-events: none;
+}
+
+.tuner-scale-stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 0 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--oel-text-dim);
+  transition: color 120ms ease;
+}
+
+.tuner-scale-stop:hover {
+  color: var(--oel-text-bright);
+}
+
+.tuner-tick-needle {
+  width: 2px;
+  height: 8px;
+  background: var(--oel-border-strong);
+}
+
+.tuner-scale-stop.is-locked .tuner-tick-needle {
+  width: 4px;
+  height: 10px;
+  background: var(--oel-amber);
+  box-shadow: 0 0 9px var(--oel-amber);
+}
+
+.tuner-tick-freq {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.tuner-tick-name {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  opacity: 0.68;
+  line-height: 1;
+}
+
+.tuner-scale-stop.is-locked .tuner-tick-freq {
+  color: var(--oel-text-bright);
+  text-shadow: var(--oel-glow);
+}
+
+.tuner-scale-stop.is-locked .tuner-tick-name {
+  color: var(--oel-aqua);
+  opacity: 1;
+}
+
+.tuner-sig-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.tuner-sig-bars i {
+  display: block;
+  width: 3px;
+  background: var(--oel-grid-dot);
+}
+
+.tuner-sig-bars i:nth-child(1) { height: 4px; }
+.tuner-sig-bars i:nth-child(2) { height: 6px; }
+.tuner-sig-bars i:nth-child(3) { height: 9px; }
+.tuner-sig-bars i:nth-child(4) { height: 11px; }
+.tuner-sig-bars i:nth-child(5) { height: 14px; }
+
+.tuner-sig-bars i.is-on {
+  background: var(--oel-aqua);
+  box-shadow: 0 0 5px var(--oel-aqua);
+}
+
+/* ==========================================================================
+   MAIN DUAL-ZONE OEL STAGE (PURE UNIFIED DOT-MATRIX PIXEL SUBSTRATE)
+   ========================================================================== */
+.oel-main-stage {
+  position: relative;
+  z-index: 3;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(72, 238, 255, 0.35) transparent;
+}
+
+.oel-glass-cavity.is-full-cinema .oel-main-stage {
+  overflow: hidden;
+}
+
+.oel-split-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* LEFT PANE: Authentic Pure OEL Dot-Matrix Substrate — ZERO Rounded Cards / Zero Slop */
+.oel-content-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--oel-border-strong);
+  background-color: var(--oel-bg);
+  /* Exact 3.5px physical OEL pixel-dot matrix etched across the entire glass pane */
+  background-image: radial-gradient(
+    var(--oel-grid-dot) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 3.5px 3.5px;
+  overflow-y: auto;
+}
+
+/* RIGHT PANE: Pure Edge-to-Edge OEL Cinema Canvas (No Corner Text Clutter!) */
+.oel-cinema-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.oel-cinema-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--oel-border-strong);
+  background: var(--oel-bg);
+}
+
+.oel-cinema-frame.is-hero {
+  min-height: 0;
+}
+
+.oel-cinema-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* Sharp Pioneer Soft-Key Mode Selector under Cinema Window */
+.oel-mini-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.oel-mini-mode-chip {
+  padding: 5px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--oel-text-dim);
+  background: var(--oel-bg);
+  border: 1px solid var(--oel-border);
+  cursor: pointer;
+}
+
+.oel-mini-mode-chip:hover {
+  color: var(--oel-text-bright);
+  border-color: var(--oel-border-strong);
+}
+
+.oel-mini-mode-chip.is-active {
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  border-color: var(--oel-inv-bg);
+  font-weight: 700;
+  box-shadow: var(--oel-glow);
+}
+
+.oel-cinema-full-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oel-demo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oel-demo-modes,
+.oel-demo-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* STANDBY VIEW */
+.oel-standby-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.oel-standby-title {
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  color: var(--oel-text-dim);
+  letter-spacing: 0.14em;
+}
+
+.oel-standby-sub {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--oel-text-dim);
+  max-width: 420px;
+}
+
+/* ==========================================================================
+   PURE PIONEER DEH-P6400 IN-GLASS OEL SCREENS (ZERO SAAS CARDS!)
+   ========================================================================== */
+.oel-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: var(--oel-text);
+  font-family: var(--font-mono);
+}
+
+.oel-banner-canvas {
+  display: block;
+  width: 100%;
+  height: 74px;
+  flex-shrink: 0;
+}
+
+/* SIGNATURE PIONEER SOLID-INVERTED PHOSPHOR TITLE BAR */
+.oel-inv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: var(--oel-glow);
+}
+
+.oel-inv-bar-main {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oel-inv-bar-tag {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  background: var(--oel-inv-fg);
+  color: var(--oel-inv-bg);
+}
+
+.oel-inv-nav {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.oel-inv-step,
+.oel-inv-action {
+  padding: 1px 7px;
+  background: var(--oel-inv-fg);
+  color: var(--oel-inv-bg);
+  border: 1px solid var(--oel-inv-fg);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.oel-inv-step:hover,
+.oel-inv-action:hover {
+  opacity: 0.85;
+}
+
+/* CRISP OEL MONOSPACE COPY */
+.oel-mono-copy {
+  padding: 12px 12px 10px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.84rem, 1vw, 0.94rem);
+  line-height: 1.55;
+  color: var(--oel-text);
+  border-bottom: 1px dotted var(--oel-border-strong);
+}
+
+.oel-mono-copy.is-compact {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  line-height: 1.46;
+}
+
+/* PRESET 1: PIONEER 3-ROW INDEXED SPEC MENU */
+.oel-menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.oel-menu-row {
+  display: grid;
+  grid-template-columns: 30px 14px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px dotted var(--oel-border);
+  font-size: 0.86rem;
+}
+
+.oel-row-idx {
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
+  color: var(--oel-amber);
+}
+
+.oel-row-sep {
+  color: var(--oel-aqua);
+}
+
+.oel-row-text {
+  color: var(--oel-text-bright);
+  text-shadow: var(--oel-glow);
+}
+
+.oel-row-meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  padding: 1px 6px;
+  border: 1px solid var(--oel-border-strong);
+  color: var(--oel-aqua);
+}
+
+/* FLUSH SHARP PIONEER SOFT-KEY ACTION BAR (Zero Rounded Pills!) */
+.oel-softkey-bar {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--oel-border-strong);
+}
+
+.oel-softkey-bar.is-tight {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.oel-softkey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--oel-text-bright);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--oel-border);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.oel-softkey:last-child {
+  border-right: none;
+}
+
+.oel-softkey:hover {
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+}
+
+.oel-softkey.is-inverted {
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  box-shadow: var(--oel-glow);
+}
+
+.oel-softkey.is-inverted:hover {
+  filter: brightness(1.1);
+}
+
+.oel-softkey.is-demo {
+  padding: 6px 10px;
+  font-size: 0.7rem;
+  border: 1px solid var(--oel-border-strong);
+}
+
+.oel-softkey.is-demo span {
+  opacity: 0.65;
+  font-size: 0.62rem;
+}
+
+/* PRESET 2: PIONEER MULTI-CD TRACK LIST + INSPECTOR */
+.oel-cd-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(195px, 0.85fr) minmax(0, 1.25fr);
+}
+
+.oel-cd-tracklist {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--oel-border-strong);
+}
+
+.oel-cd-track-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 12px 24px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--oel-border);
+  color: var(--oel-text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.oel-cd-track-row:last-child {
+  border-bottom: none;
+}
+
+.oel-cd-track-row:hover {
+  color: var(--oel-text-bright);
+}
+
+.oel-cd-track-row.is-active {
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  font-weight: 700;
+}
+
+.oel-cd-num {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--oel-amber);
+}
+
+.oel-cd-track-row.is-active .oel-cd-num {
+  color: var(--oel-inv-fg);
+}
+
+.oel-cd-freq {
+  font-size: 0.64rem;
+  opacity: 0.75;
+}
+
+.oel-cd-inspector {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.oel-inspector-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 6px 10px;
+  border-bottom: 1px dotted var(--oel-border);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--oel-aqua);
+}
+
+.oel-amber-flag {
+  font-style: normal;
+  color: var(--oel-amber);
+}
+
+.oel-aqua-flag {
+  font-style: normal;
+  color: var(--oel-aqua);
+}
+
+.oel-cap-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.oel-cap-list li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px dotted var(--oel-border);
+  font-size: 0.79rem;
+  line-height: 1.38;
+  color: var(--oel-text);
+}
+
+.oel-cap-num {
+  color: var(--oel-amber);
+  font-size: 0.72rem;
+}
+
+/* PRESET 3: PIONEER SYS SPEC TELEMETRY TABLE + MEMORY BANK */
+.oel-spec-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--oel-border-strong);
+  flex: 1;
+}
+
+.oel-spec-cell {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px dotted var(--oel-border-strong);
+  border-bottom: 1px dotted var(--oel-border-strong);
+}
+
+.oel-spec-cell:nth-child(2n) {
+  border-right: none;
+}
+
+.oel-spec-cell:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.oel-spec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.oel-spec-metric {
+  font-family: var(--font-pixel);
+  font-size: 0.94rem;
+  color: var(--oel-cyan);
+  text-shadow: var(--oel-glow);
+}
+
+.oel-spec-code {
+  font-size: 0.64rem;
+  color: var(--oel-amber);
+}
+
+.oel-spec-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--oel-text-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.oel-spec-desc {
+  font-size: 0.74rem;
+  line-height: 1.36;
+  color: var(--oel-text-dim);
+  flex: 1;
+}
+
+.oel-seg-strip {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.oel-seg-tick {
+  height: 4px;
+  background: var(--oel-grid-dot);
+}
+
+.oel-seg-tick.is-on {
+  background: var(--oel-cyan);
+  box-shadow: 0 0 4px rgba(72, 238, 255, 0.55);
+}
+
+.oel-seg-tick.is-on.is-amber {
+  background: var(--oel-amber);
+}
+
+.oel-memory-bank {
+  display: flex;
+  flex-direction: column;
+}
+
+.oel-bank-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--oel-text-dim);
+  border-bottom: 1px dotted var(--oel-border);
+}
+
+.oel-bank-lock {
+  color: var(--oel-aqua);
+}
+
+.oel-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.oel-bank-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  border-right: 1px dotted var(--oel-border);
+  border-bottom: 1px dotted var(--oel-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--oel-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.oel-bank-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.oel-bank-cell:nth-last-child(-n + 3) {
+  border-bottom: none;
+}
+
+.oel-bank-cell:hover,
+.oel-bank-cell.is-active {
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  font-weight: 700;
+}
+
+.oel-bank-idx {
+  color: var(--oel-amber);
+  font-size: 0.64rem;
+}
+
+.oel-bank-cell.is-active .oel-bank-idx,
+.oel-bank-cell:hover .oel-bank-idx {
+  color: var(--oel-inv-fg);
+}
+
+.oel-bank-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oel-bank-band {
+  font-size: 0.58rem;
+  opacity: 0.72;
+}
+
+/* PRESET 4: PIONEER 4-CHANNEL QUADRANT MATRIX */
+.oel-quad-matrix {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.oel-quad-cell {
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1px dotted var(--oel-border-strong);
+  border-bottom: 1px dotted var(--oel-border-strong);
+}
+
+.oel-quad-cell:nth-child(2n) {
+  border-right: none;
+}
+
+.oel-quad-cell:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.oel-quad-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--oel-border);
+  padding-bottom: 4px;
+}
+
+.oel-quad-num {
+  padding: 1px 6px;
+  background: var(--oel-inv-bg);
+  color: var(--oel-inv-fg);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+}
+
+.oel-quad-cell.is-amber .oel-quad-num {
+  background: var(--oel-amber);
+  color: #090602;
+}
+
+.oel-quad-code {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--oel-text-dim);
+}
+
+.oel-quad-cell h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--oel-text-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.oel-quad-cell p {
+  font-size: 0.78rem;
+  line-height: 1.46;
+  color: var(--oel-text-dim);
+}
+
+/* PRESET 5: PIONEER IP-BUS TRANSMISSION TERMINAL */
+.oel-tx-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.oel-tx-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px dotted var(--oel-border-strong);
+}
+
+.oel-tx-id {
+  display: flex;
+  flex-direction: column;
+  padding-right: 10px;
+  border-right: 1px solid var(--oel-border);
+}
+
+.oel-tx-id strong {
+  font-family: var(--font-pixel);
+  font-size: 0.76rem;
+  color: var(--oel-amber);
+}
+
+.oel-tx-id span {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--oel-text-dim);
+}
+
+.oel-tx-body {
+  min-width: 0;
+}
+
+.oel-tx-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--oel-text-bright);
+  margin-bottom: 2px;
+}
+
+.oel-tx-body p {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--oel-text-dim);
+}
+
+.oel-tx-row .oel-softkey {
+  border: 1px solid var(--oel-border-strong);
+  padding: 7px 11px;
+  font-size: 0.72rem;
+}
+
+.oel-tx-multi-btn {
+  display: flex;
+  gap: 5px;
+}
+
+.oel-terminal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--oel-text-dim);
+  border-top: 1px solid var(--oel-border-strong);
+}
+
+.oel-foot-link {
+  color: var(--oel-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   BOTTOM TACTILE PIONEER HARDWARE CONTROL DECK (Presets 1-6, Seek, DSP)
+   ========================================================================== */
+.bottom-control-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) auto minmax(0, 1.25fr);
+  align-items: stretch;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #272d36 0%, #171b22 45%, #101319 100%);
+  border: 1px solid rgba(212, 226, 242, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.preset-bank {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hw-preset-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #2b313c 0%, #181c23 55%, #11141a 100%);
+  border: 1px solid rgba(205, 222, 240, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 3px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 90ms ease-out, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hw-preset-btn:hover {
+  border-color: var(--illum-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 12px var(--illum-primary-glow);
+}
+
+.hw-preset-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.hw-preset-btn.is-active {
+  background: linear-gradient(180deg, #1b2d3c 0%, #101d28 60%, #0b141c 100%);
+  border-color: var(--illum-primary);
+  box-shadow:
+    inset 0 1px 6px rgba(0, 212, 255, 0.25),
+    0 0 14px var(--illum-primary-glow);
+}
+
+.preset-num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--illum-text);
+  text-shadow: 0 0 7px var(--illum-primary-glow);
+  line-height: 1;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: rgba(208, 224, 240, 0.78);
+}
+
+.hw-preset-btn.is-active .preset-label {
+  color: #ffffff;
+}
+
+.preset-led-slit {
+  position: absolute;
+  bottom: 4px;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(120, 150, 175, 0.24);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.hw-preset-btn.is-active .preset-led-slit {
+  background: var(--illum-primary);
+  box-shadow: 0 0 8px var(--illum-primary-glow);
+}
+
+.hw-preset-btn.is-contact .preset-led-slit {
+  background: var(--illum-accent);
+  box-shadow: 0 0 8px var(--illum-accent-glow);
+}
+
+.seek-rocker {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #0d1016;
+  border: 1px solid rgba(210, 226, 242, 0.2);
+}
+
+.hw-rocker-btn {
+  padding: 0 12px;
+  height: 100%;
+  min-height: 42px;
+  border-radius: 5px;
+  border: 1px solid rgba(220, 232, 248, 0.22);
+  background: linear-gradient(180deg, #424a58 0%, #232832 50%, #161a22 100%);
+  color: var(--illum-text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  text-shadow: 0 0 7px var(--illum-primary-glow);
+  transition: transform 90ms ease-out, border-color 140ms ease;
+}
+
+.hw-rocker-btn:hover {
+  border-color: var(--illum-primary);
+}
+
+.hw-rocker-btn:active {
+  transform: scale(0.95);
+}
+
+.seek-rocker-label {
+  padding: 0 7px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  color: rgba(196, 214, 232, 0.62);
+  white-space: nowrap;
+}
+
+.function-bank {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.hw-func-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 3px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #272d37 0%, #161a21 55%, #101319 100%);
+  border: 1px solid rgba(205, 222, 240, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 5px rgba(0, 0, 0, 0.6);
+  transition: transform 90ms ease-out, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.hw-func-btn:hover {
+  border-color: var(--illum-primary);
+  box-shadow: 0 0 10px var(--illum-primary-glow);
+}
+
+.hw-func-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.hw-func-btn span {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--illum-text);
+  text-shadow: 0 0 6px var(--illum-primary-glow);
+}
+
+.hw-func-btn small {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: rgba(188, 206, 224, 0.65);
+}
+
+.hw-func-btn.is-engaged {
+  border-color: var(--illum-accent);
+  box-shadow:
+    inset 0 0 8px rgba(255, 44, 72, 0.2),
+    0 0 10px var(--illum-accent-glow);
+}
+
+.hw-func-btn.is-engaged span {
+  color: #ffffff;
+  text-shadow: 0 0 8px var(--illum-accent-glow);
+}
+
+.hw-func-btn.is-engaged small {
+  color: var(--illum-accent);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1220px) {
+  .oel-split-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(248px, 0.85fr);
+  }
+
+  .bottom-control-deck {
+    gap: 7px;
+    padding: 7px 8px;
+  }
+
+  .hw-preset-btn {
+    padding: 7px 2px 9px;
+  }
+
+  .preset-label {
+    font-size: 0.56rem;
+  }
+
+  .seek-rocker-label {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .oel-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .oel-cinema-pane {
+    min-height: 220px;
+  }
+
+  .oel-cinema-frame {
+    min-height: 210px;
+  }
+
+  .bottom-control-deck {
+    grid-template-columns: 1fr;
+  }
+
+  .seek-rocker {
+    justify-content: center;
+  }
+
+  .seek-rocker-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 860px) {
+  .chassis-top-bezel {
+    grid-template-columns: 1fr auto;
+  }
+
+  .bezel-cd-slit-wrap,
+  .bezel-spec-badge {
+    display: none;
+  }
+
+  .faceplate-core {
+    grid-template-columns: 1fr;
+  }
+
+  .left-control-wing {
+    flex-direction: row;
+    padding: 8px 10px;
+  }
+
+  .wing-top-keys,
+  .wing-bottom-keys {
+    width: auto;
+    grid-template-columns: 1fr;
+    min-width: 78px;
+  }
+
+  .rotary-bezel-ring {
+    width: 86px;
+    height: 86px;
+  }
+
+  .rotary-knob {
+    width: 68px;
+    height: 68px;
+  }
+
+  .oel-cd-layout,
+  .oel-spec-table,
+  .oel-quad-matrix,
+  .oel-softkey-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .oel-cd-tracklist {
+    border-right: none;
+    border-bottom: 1px solid var(--oel-border-strong);
+  }
+
+  .oel-spec-cell,
+  .oel-quad-cell {
+    border-right: none;
+    border-bottom: 1px dotted var(--oel-border-strong);
+  }
+
+  .oel-softkey {
+    border-right: none;
+    border-bottom: 1px solid var(--oel-border);
+  }
+
+  .oel-tx-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .oel-tx-id {
+    flex-direction: row;
+    gap: 8px;
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .oel-bank-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flap-terminal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .preset-bank {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .function-bank {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-stage {
+    padding: 4px;
+  }
+
+  .headunit-chassis {
+    padding: 7px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+
+  .oel-glass-cavity {
+    grid-template-rows: 74px auto 1fr 38px;
+  }
+
+  .tuner-scale-band,
+  .tuner-sig-bars,
+  .tuner-tick-name {
+    display: none;
+  }
+
+  .oel-mini-mode-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .oel-bank-grid,
+  .flap-terminal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-security-led {
+    animation: none;
+  }
+
+  .motorized-flap-drawer,
+  .rotary-knob,
+  .hw-preset-btn,
+  .hw-func-btn {
+    transition: none;
+  }
+}
